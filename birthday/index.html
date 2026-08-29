@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BIRTHDAY QUEST 🎮</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 게임기 본체 -->
+<div class="console">
+  <div class="console-top">
+    <span class="brand">◆ HAPPY-BOY</span>
+    <span class="power"><i class="led"></i>POWER</span>
+  </div>
+
+  <!-- 화면 -->
+  <div class="screen-frame">
+    <div class="screen" id="screen">
+      <div class="scanlines"></div>
+      <div class="vignette"></div>
+
+      <!-- 부팅 -->
+      <section class="view is-active" id="view-boot">
+        <div class="boot">
+          <pre class="boot-logo">
+ ╔══════════════════╗
+ ║  HAPPY-BOY  v1.0 ║
+ ╚══════════════════╝</pre>
+          <p class="boot-line" id="bootLog"></p>
+        </div>
+      </section>
+
+      <!-- 타이틀 -->
+      <section class="view" id="view-title">
+        <div class="title-wrap">
+          <p class="title-sub">2026 BIRTHDAY</p>
+          <h1 class="title-main">생일<br>퀘스트</h1>
+          <div class="title-cake">🎂</div>
+          <p class="title-for" id="titleFor">FOR: PLAYER 1</p>
+          <button class="press-start" id="btnStart">▶ PRESS START</button>
+          <button class="link-btn" id="btnReset">기록 초기화</button>
+        </div>
+      </section>
+
+      <!-- 스테이지 맵 -->
+      <section class="view" id="view-map">
+        <header class="bar">
+          <span id="mapProgress">STAGE 0 / 7</span>
+          <button class="chip" id="btnBag">🎁 <span id="bagCount">0</span></button>
+        </header>
+        <div class="map-scroll">
+          <ol class="map" id="mapList"></ol>
+        </div>
+      </section>
+
+      <!-- 스테이지 플레이 -->
+      <section class="view" id="view-stage">
+        <header class="bar">
+          <button class="chip" id="btnBack">◀ MAP</button>
+          <span id="stageBarTitle"></span>
+        </header>
+        <div class="stage-body" id="stageBody"></div>
+      </section>
+
+      <!-- 선물 획득 -->
+      <section class="view" id="view-gift">
+        <div class="gift-wrap">
+          <p class="gift-get">★ GET! ★</p>
+          <div class="gift-icon" id="giftIcon">🎁</div>
+          <h2 class="gift-name" id="giftName"></h2>
+          <p class="gift-desc" id="giftDesc"></p>
+          <div class="gift-extra" id="giftExtra"></div>
+          <button class="btn" id="btnGiftOk">받았다!</button>
+        </div>
+      </section>
+
+      <!-- 선물 보관함 -->
+      <section class="view" id="view-bag">
+        <header class="bar">
+          <button class="chip" id="btnBagBack">◀ 닫기</button>
+          <span>선물 보관함</span>
+        </header>
+        <div class="bag-grid" id="bagGrid"></div>
+      </section>
+
+      <!-- 엔딩 -->
+      <section class="view" id="view-ending">
+        <div class="ending" id="endingBody"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 조작부 -->
+  <div class="controls">
+    <div class="dpad" aria-hidden="true">
+      <span class="dpad-v"></span><span class="dpad-h"></span><span class="dpad-c"></span>
+    </div>
+    <div class="abtn">
+      <button class="round b" id="padB">B</button>
+      <button class="round a" id="padA">A</button>
+    </div>
+  </div>
+  <div class="console-bottom">
+    <span class="speaker"></span>
+    <span class="tag">MADE WITH ♥</span>
+    <span class="speaker"></span>
+  </div>
+</div>
+
+<!-- 토스트 -->
+<div class="toast" id="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/rhythm.js"></script>
+<script src="js/nonogram.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
