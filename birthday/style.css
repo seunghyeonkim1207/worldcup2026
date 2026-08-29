@@ -108,7 +108,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 }
 .node+.node::before{content:'';position:absolute;left:26px;top:-9px;width:2px;height:9px;
   background:repeating-linear-gradient(180deg,var(--dim) 0 2px,transparent 2px 4px)}
-.node.locked{opacity:.45}
+.node.locked{opacity:.5;cursor:default}
+.node.locked .node-name{letter-spacing:2px;color:var(--dim)}
+.node.shake{animation:shake .3s steps(2) 2}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .node.current{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,230,109,.25);
   animation:pulse 1.6s steps(2) infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(255,230,109,.12)}}

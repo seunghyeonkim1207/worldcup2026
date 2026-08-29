@@ -77,15 +77,25 @@ function renderMap() {
     const locked = i > cur;
     const li = document.createElement('li');
     li.className = 'node ' + (done ? 'done' : locked ? 'locked' : 'current');
+    // 잠긴 스테이지는 제목·시간·선물 전부 비밀
     li.innerHTML = `
       <span class="node-ic">${locked ? '🔒' : st.icon}</span>
       <span class="node-txt">
-        <span class="node-no">STAGE ${i + 1}${st.deadline ? ' · ~' + st.deadline : ''}</span>
-        <span class="node-name">${st.title}</span>
-        <span class="node-gift">🎁 ${done || !locked ? st.gift.name : '???'}</span>
+        <span class="node-no">STAGE ${i + 1}${!locked && st.deadline ? ' · ~' + st.deadline : ''}</span>
+        <span class="node-name">${locked ? '？ ？ ？' : st.title}</span>
+        <span class="node-gift">🎁 ${locked ? '???' : st.gift.name}</span>
       </span>
-      <span class="node-go">${done ? '✔ CLEAR' : locked ? '' : '▶ GO'}</span>`;
-    if (!locked) li.addEventListener('click', () => { SFX.ok(); openStage(i); });
+      <span class="node-go">${done ? '✔ CLEAR' : locked ? '🔒' : '▶ GO'}</span>`;
+    li.addEventListener('click', () => {
+      if (locked) {
+        SFX.error();
+        li.classList.remove('shake'); void li.offsetWidth; li.classList.add('shake');
+        toast('앞 단계를 클리어해야 열려요! 🔒');
+        return;
+      }
+      SFX.ok();
+      openStage(i);
+    });
     ul.appendChild(li);
   });
 
